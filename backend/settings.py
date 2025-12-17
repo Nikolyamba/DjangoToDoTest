@@ -13,6 +13,11 @@ SECRET_KEY = 'django-insecure-&m2ylx1qrkh2p^uxov5c@s!zxl1vj*6cqup@efw$4agme+d$tu
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
+CELERY_BROKER_URL = "redis://localhost:6379/0"
+CELERY_RESULT_BACKEND = "redis://localhost:6379/0"
+CELERY_TIMEZONE = "America/Adak"
+CELERY_ENABLE_UTC = True
+
 ALLOWED_HOSTS = []
 
 AUTH_USER_MODEL = 'todo.User'
