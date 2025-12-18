@@ -10,6 +10,7 @@ class User(AbstractUser):
         default=generate_ultra_unique_id,
         editable=False
     )
+    telegram_id = models.BigIntegerField(null=True, blank=True, unique=True)
     """
     Кастомный пользователь.
     Наследуемся от AbstractUser для совместимости с Django auth.
@@ -55,3 +56,6 @@ class Task(models.Model):
         on_delete=models.CASCADE,
         related_name="tasks"
     )
+    notified_day_before = models.BooleanField(default=False)
+    notified_hour_before = models.BooleanField(default=False)
+    notified_now = models.BooleanField(default=False)
