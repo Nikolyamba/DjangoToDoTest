@@ -17,7 +17,10 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path, include
 
+from todo.views import TelegramLinkView
+
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('api/', include('todo.urls')),
+    path("telegram/link/", TelegramLinkView.as_view()), #TODO: поправка
 ]

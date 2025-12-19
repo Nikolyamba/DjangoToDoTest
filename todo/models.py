@@ -1,3 +1,5 @@
+from datetime import timezone
+
 from django.contrib.auth.models import AbstractUser
 from django.db import models
 
@@ -45,7 +47,7 @@ class Task(models.Model):
     description = models.TextField(blank=True)
     due_date = models.DateTimeField()
     completed = models.BooleanField(default=False)
-
+    created_at = models.DateTimeField(auto_now_add=True)
     categories = models.ManyToManyField(
         Category,
         related_name="tasks",
@@ -59,3 +61,13 @@ class Task(models.Model):
     notified_day_before = models.BooleanField(default=False)
     notified_hour_before = models.BooleanField(default=False)
     notified_now = models.BooleanField(default=False)
+
+class TelegramLinkCode(models.Model):
+    code = models.CharField(max_length=10, unique=True)
+    user = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name="telegram_codes"
+    )
+    is_used = models.BooleanField(default=False)
+    created_at = models.DateTimeField(auto_now_add=True)

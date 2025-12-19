@@ -16,4 +16,8 @@ class TaskSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Task
-        fields = ('id', 'title', 'description', 'due_date', 'completed', 'categories')
+        fields = ('id', 'title', 'description', 'due_date', 'completed', 'categories' 'created_at')
+
+class TelegramLinkSerializer(serializers.Serializer):
+    code = serializers.CharField()
+    telegram_id = serializers.IntegerField()
